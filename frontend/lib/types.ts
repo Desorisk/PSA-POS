@@ -249,8 +249,28 @@ export interface CollectionForecast {
     cv_mae_usd: string | null;
     cv_rmse_usd: string | null;
     baseline_cv_mae_usd: string | null;
+    trained_at?: string | null;
   };
 }
+
+export interface ForecastRangeMonth {
+  year: number;
+  month: number;
+  /** true for the current and later months; false for closed months that have actual figures */
+  is_forecast: boolean;
+  predicted_collected_usd: string;
+  expected_gross_usd: string;
+  actual_collected_usd: string | null;
+  entrances: (ForecastEntrance & { actual_collected_usd: string | null })[];
+}
+
+export interface ForecastRange {
+  method: "model" | "baseline";
+  months: ForecastRangeMonth[];
+  model: CollectionForecast["model"];
+}
+
+export type RetrainResult = CollectionForecast["model"] & { candidate_cv_mae_usd: Record<string, number> };
 
 export interface AuthUser {
   username: string;

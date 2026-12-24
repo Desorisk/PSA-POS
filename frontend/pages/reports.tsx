@@ -7,6 +7,7 @@ import { useT } from "../lib/preferences";
 import type { ReportSummary, RentCharge, RentPayment } from "../lib/types";
 import { Page } from "../components/AppShell";
 import CollectionForecast from "../components/CollectionForecast";
+import ForecastOutlook from "../components/ForecastOutlook";
 import { Badge, Btn, Card, CardHeader, EmptyState, ErrorBanner, Field, Input, LoadingBlock, PageIntro, StatCard } from "../components/ui";
 
 export default function ReportsPage() {
@@ -60,6 +61,8 @@ export default function ReportsPage() {
           </>} />
 
         <CollectionForecast />
+
+        <ForecastOutlook />
 
         <Card>
           <div className="flex flex-wrap items-end gap-3 p-4">

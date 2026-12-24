@@ -7,7 +7,8 @@ from app.api.deps import router
 from app.api.dashboard import entrance_breakdown, payment_method_breakdown
 from app.core.helpers import exchange_rate_khr, money, to_usd
 from app.db.session import get_db
-from app.ml.forecaster import ForecastUnavailable, forecast_month
+from app.ml.forecaster import MAX_HORIZON, ForecastUnavailable, forecast_month, forecast_range
+from app.ml.training import NotEnoughData, retrain_if_due, retrain_now
 from app.models import RentCharge, RentPayment, Stall
 
 
@@ -114,7 +115,38 @@ def report_forecast(year: int | None = None, month: int | None = None, db: Sessi
     month = month or today.month
     if not (2000 <= year <= 2100 and 1 <= month <= 12):
         raise HTTPException(status_code=422, detail="Choose a valid billing month")
+    retrain_if_due(db)
     try:
         return forecast_month(db, year, month)
     except ForecastUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.get("/reports/forecast/range")
+def report_forecast_range(year: int | None = None, month: int | None = None, months: int = 12,
+                          db: Session = Depends(get_db)):
+    """Month-by-month forecast from a start month (default: the current month), up to 36 months.
+    Each forecast month feeds the next one's history, so uncertainty grows with the horizon."""
+    today = date.today()
+    year = year or today.year
+    month = month or today.month
+    if not (2000 <= year <= 2100 and 1 <= month <= 12):
+        raise HTTPException(status_code=422, detail="Choose a valid start month")
+    if not 1 <= months <= MAX_HORIZON:
+        raise HTTPException(status_code=422, detail=f"Choose between 1 and {MAX_HORIZON} months")
+    retrain_if_due(db)
+    try:
+        return forecast_range(db, (year, month), months)
+    except ForecastUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.post("/reports/forecast/retrain")
+def report_forecast_retrain(db: Session = Depends(get_db)):
+    """Retrain on all closed months now and save the result as the next model version."""
+    try:
+        return retrain_now(db)
+    except NotEnoughData as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except ImportError as exc:
+        raise HTTPException(status_code=503, detail="ML packages are not installed; rebuild the backend image") from exc

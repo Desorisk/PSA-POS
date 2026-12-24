@@ -67,12 +67,13 @@ backend/
   app/api/vendors.py         Vendor CRUD
   app/api/rentals.py         Rentals, charges, payments
   app/api/dashboard.py       Dashboard aggregates
-  app/api/reports.py         Rent and stall status summary; /reports/forecast collection forecast
-  app/ml/forecaster.py       Loads ML/artifacts model, builds per-entrance features, predicts; serves the 3-month-average baseline when the bundle says recommended_status=baseline_fallback
+  app/api/reports.py         Rent and stall status summary; /reports/forecast (one month), /reports/forecast/range (up to 36 months), POST /reports/forecast/retrain
+  app/ml/forecaster.py       Loads the newest ML/artifacts model (highest vN), builds per-entrance features, forecasts month by month (each forecast feeds the next month's lags; open months never use partial collections); serves the 3-month-average baseline when the bundle says recommended_status=baseline_fallback
+  app/ml/training.py         Rebuilds training rows from closed months, backtests Ridge/Lasso candidates vs the baseline, saves the next vN; retrains automatically once per month on the first forecast request
   app/api/settings.py        Market settings and audit log
   app/api/__init__.py        Imports route modules to register endpoints
   app/api/routes.py          Compatibility re-export
-  ML/artifacts/              Trained model (psa_collection_forecaster_v1.joblib: Lasso alpha=10, scikit-learn 1.6.1, 20 rows Jul-Dec 2026)
+  ML/artifacts/              Model versions psa_collection_forecaster_vN.joblib (v1 uploaded: Lasso alpha=10, scikit-learn 1.6.1; later versions trained by the app)
 frontend/
   Dockerfile                 Node 22 image; npm run dev
   package.json               Scripts and dependencies
