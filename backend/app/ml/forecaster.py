@@ -142,6 +142,25 @@ def build_features(db: Session, year: int, month: int) -> list[dict]:
     return rows
 
 
+def use_baseline(bundle: dict[str, Any]) -> bool:
+    """The training run records whether the model beat the naive baseline in cross-validation.
+    When it did not, it recommends 'baseline_fallback' and the baseline figure is served."""
+    status = bundle.get("recommended_status")
+    if status is not None:
+        return status == "baseline_fallback"
+    beats = bundle.get("beats_baseline")
+    return beats is not None and not bool(beats)
+
+
+def baseline_prediction(row: dict) -> float:
+    """Naive forecast: average collected over the last 3 months, else last month, else expected gross."""
+    for name in ("rolling_3m_collected", "lag_1m_collected", "expected_gross"):
+        value = row.get(name)
+        if value is not None:
+            return float(value)
+    return 0.0
+
+
 def forecast_month(db: Session, year: int, month: int) -> dict:
     bundle = load_bundle()
     import numpy as np
@@ -151,16 +170,24 @@ def forecast_month(db: Session, year: int, month: int) -> dict:
     features = bundle["features"]
     frame = pd.DataFrame(rows, columns=features).astype({c: float for c in features if c != "entrance"})
     predictions = bundle["model"].predict(frame)
+    method = "baseline" if use_baseline(bundle) else "model"
+
+    def clean(value: float) -> Decimal:
+        return money(max(float(value), 0.0)) if np.isfinite(value) else ZERO
 
     entrances = []
     total = ZERO
     for row, (key, *_), value in zip(rows, ENTRANCES, predictions):
-        predicted = money(max(float(value), 0.0)) if np.isfinite(value) else ZERO
+        model_value = clean(value)
+        baseline_value = clean(baseline_prediction(row))
+        predicted = baseline_value if method == "baseline" else model_value
         total += predicted
         entrances.append({
             "key": key,
             "label": row["entrance"],
             "predicted_collected_usd": str(predicted),
+            "model_predicted_usd": str(model_value),
+            "baseline_predicted_usd": str(baseline_value),
             "expected_gross_usd": str(money(row["expected_gross"])),
             "inputs": row,
         })
@@ -174,9 +201,14 @@ def forecast_month(db: Session, year: int, month: int) -> dict:
         "month": month,
         "predicted_collected_usd": str(money(total)),
         "expected_gross_usd": str(money(sum((Decimal(e["expected_gross_usd"]) for e in entrances), ZERO))),
+        "method": method,
         "entrances": entrances,
         "model": {
             "version": bundle.get("model_version"),
+            "estimator": bundle.get("selected_estimator"),
+            "sample_rows": int(bundle["sample_rows"]) if bundle.get("sample_rows") is not None else None,
+            "beats_baseline": bool(bundle["beats_baseline"]) if bundle.get("beats_baseline") is not None else None,
+            "recommended_status": bundle.get("recommended_status"),
             "history_start": bundle.get("history_start"),
             "history_end": bundle.get("history_end"),
             "cv_mae_usd": metric("cv_mae_usd"),

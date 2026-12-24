@@ -224,6 +224,8 @@ export interface ForecastEntrance {
   key: string;
   label: string;
   predicted_collected_usd: string;
+  model_predicted_usd: string;
+  baseline_predicted_usd: string;
   expected_gross_usd: string;
   inputs: Record<string, string | number | null>;
 }
@@ -233,9 +235,15 @@ export interface CollectionForecast {
   month: number;
   predicted_collected_usd: string;
   expected_gross_usd: string;
+  /** "baseline" when the trained model did not beat the naive baseline in cross-validation. */
+  method: "model" | "baseline";
   entrances: ForecastEntrance[];
   model: {
     version: string | null;
+    estimator: string | null;
+    sample_rows: number | null;
+    beats_baseline: boolean | null;
+    recommended_status: string | null;
     history_start: string | null;
     history_end: string | null;
     cv_mae_usd: string | null;

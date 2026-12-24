@@ -37,7 +37,10 @@ export default function CollectionForecast() {
   useEffect(() => { load(); }, [load]);
 
   const model = data?.model;
-  const worseThanBaseline = model?.cv_mae_usd && model?.baseline_cv_mae_usd
+  const usingBaseline = data?.method === "baseline";
+  // Accuracy of the figure actually shown: the baseline's error when falling back to it.
+  const shownMae = usingBaseline ? model?.baseline_cv_mae_usd : model?.cv_mae_usd;
+  const worseThanBaseline = !usingBaseline && model?.cv_mae_usd && model?.baseline_cv_mae_usd
     && Number(model.cv_mae_usd) > Number(model.baseline_cv_mae_usd);
   const pct = (predicted: string, gross: string) =>
     Number(gross) > 0 ? Math.round(Number(predicted) / Number(gross) * 1000) / 10 : 0;
@@ -78,13 +81,19 @@ export default function CollectionForecast() {
               })}
             </div>
 
-            {model?.cv_mae_usd && (
+            {shownMae && (
               <p className="text-[11px] text-slate-400">
                 {t("Typical error ±{mae} per entrance · trained on {start} to {end}", {
-                  mae: money(model.cv_mae_usd),
-                  start: (model.history_start || "").slice(0, 7),
-                  end: (model.history_end || "").slice(0, 7),
-                })}{model.version ? ` · ${model.version}` : ""}
+                  mae: money(shownMae),
+                  start: (model?.history_start || "").slice(0, 7),
+                  end: (model?.history_end || "").slice(0, 7),
+                })}{model?.version ? ` · ${model.version}` : ""}{model?.estimator ? ` (${model.estimator})` : ""}
+              </p>
+            )}
+            {usingBaseline && (
+              <p className="flex items-start gap-1.5 rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-800">
+                <AlertTriangle size={14} className="mt-px shrink-0" />
+                {t("The trained model did not beat a simple baseline, so these figures use the average collected over the last 3 months. Model estimate: {model}.", { model: money(data.entrances.reduce((sum, e) => sum + Number(e.model_predicted_usd), 0)) })}
               </p>
             )}
             {worseThanBaseline && (

@@ -68,11 +68,11 @@ backend/
   app/api/rentals.py         Rentals, charges, payments
   app/api/dashboard.py       Dashboard aggregates
   app/api/reports.py         Rent and stall status summary; /reports/forecast collection forecast
-  app/ml/forecaster.py       Loads ML/artifacts model, builds per-entrance features, predicts
+  app/ml/forecaster.py       Loads ML/artifacts model, builds per-entrance features, predicts; serves the 3-month-average baseline when the bundle says recommended_status=baseline_fallback
   app/api/settings.py        Market settings and audit log
   app/api/__init__.py        Imports route modules to register endpoints
   app/api/routes.py          Compatibility re-export
-  ML/artifacts/              Trained model (psa_collection_forecaster_v1.joblib, scikit-learn 1.6.1)
+  ML/artifacts/              Trained model (psa_collection_forecaster_v1.joblib: Lasso alpha=10, scikit-learn 1.6.1, 20 rows Jul-Dec 2026)
 frontend/
   Dockerfile                 Node 22 image; npm run dev
   package.json               Scripts and dependencies

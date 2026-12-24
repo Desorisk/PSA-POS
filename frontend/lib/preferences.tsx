@@ -251,6 +251,7 @@ const KM: Record<string, string> = {
   "Forecast unavailable": "មិនអាចព្យាករបាន",
   "Typical error ±{mae} per entrance · trained on {start} to {end}": "កំហុសជាមធ្យម ±{mae} ក្នុងមួយច្រកចូល · បណ្ដុះបណ្ដាលលើ {start} ដល់ {end}",
   "This model is currently less accurate than a simple baseline (±{baseline}). Treat it as a rough guide.": "គំរូនេះបច្ចុប្បន្នមានភាពត្រឹមត្រូវតិចជាងវិធីសាមញ្ញ (±{baseline})។ សូមប្រើវាជាការណែនាំប្រហាក់ប្រហែលប៉ុណ្ណោះ។",
+  "The trained model did not beat a simple baseline, so these figures use the average collected over the last 3 months. Model estimate: {model}.": "គំរូដែលបានបណ្ដុះបណ្ដាលមិនល្អជាងវិធីសាមញ្ញទេ ដូច្នេះតួលេខទាំងនេះប្រើមធ្យមភាគប្រាក់ដែលបានប្រមូលក្នុង ៣ ខែចុងក្រោយ។ ការប៉ាន់ស្មានរបស់គំរូ៖ {model}។",
 
   // Settings
   "System Blueprint": "ប្លង់ប្រព័ន្ធ",
