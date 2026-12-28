@@ -17,6 +17,11 @@ import { cn } from "./ui";
 
 type NavItem = { label: string; href?: string; icon: typeof LayoutDashboard; action?: "pos" };
 
+const collapsedGroupLabels: Record<string, string> = {
+  WORKSPACE: "WOR",
+  MANAGE: "MAN",
+};
+
 const navGroups: { label: string; items: NavItem[] }[] = [
   {
     label: "WORKSPACE",
@@ -194,8 +199,8 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
         {navGroups.map((group, gi) => (
           <div key={group.label} style={{ marginTop: gi === 0 ? 4 : 20 }}>
             <div className="sb-stagger" style={{ animationDelay: `${nextDelay()}ms` }}>
-              <span className="sb-section-label">
-                {collapsed ? group.label.slice(0, 3) : group.label}
+              <span className="sb-section-label" title={group.label}>
+                {collapsed ? (collapsedGroupLabels[group.label] ?? group.label.slice(0, 3)) : group.label}
               </span>
             </div>
             <div className="space-y-1">
@@ -331,7 +336,7 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
   const sidebarWidth = collapsed ? 76 : 240;
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] lg:flex">
+    <div className="min-h-screen bg-[#EEF0EC] lg:flex">
       {/* Desktop floating sidebar */}
       <div className="hidden lg:block shrink-0" style={{ width: sidebarWidth + 32, transition: "width 320ms cubic-bezier(0.22, 1, 0.36, 1)" }}>
         <aside
@@ -362,7 +367,7 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between gap-3 border-b border-[#e2e8f0] bg-white/95 px-4 backdrop-blur md:px-8">
+        <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between gap-3 border-b border-[#E5E7E2] bg-[#EEF0EC]/90 px-4 backdrop-blur md:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button onClick={() => setDrawer(true)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Open menu"><Menu size={20} /></button>
             <div className="min-w-0">
@@ -422,8 +427,8 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 md:p-8">{children}</main>
-        <footer className="border-t border-[#e2e8f0] px-4 py-4 text-center text-[11px] text-slate-400 md:px-8">
+        <main className="page-content flex-1 px-4 md:px-8">{children}</main>
+        <footer className="border-t border-[#E5E7E2] px-4 py-4 text-center text-[11px] text-[#6E7671] md:px-8">
           {marketName} A� {t("Stall Management")} A� {new Date().getFullYear()}
         </footer>
       </div>

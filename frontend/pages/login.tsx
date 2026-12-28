@@ -157,7 +157,7 @@ export default function LoginPage() {
                 <div className="relative">
                   <UserIcon size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input required autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)}
-                    placeholder=" " className="w-full rounded-xl border border-white/80 bg-white/60 py-2.5 pl-9 pr-3 text-sm text-[#25332d] shadow-[inset_0_1px_3px_rgba(47,67,58,.05)] outline-none transition focus:border-[#7eaa98] focus:bg-white/85 focus:ring-4 focus:ring-[#8eb4a3]/15" />
+                    placeholder="Username" className="w-full rounded-xl border border-white/80 bg-white/60 py-2.5 pl-9 pr-3 text-sm text-[#25332d] shadow-[inset_0_1px_3px_rgba(47,67,58,.05)] outline-none transition focus:border-[#7eaa98] focus:bg-white/85 focus:ring-4 focus:ring-[#8eb4a3]/15" />
                 </div>
               </label>
               <label className="block">
@@ -165,7 +165,7 @@ export default function LoginPage() {
                 <div className="relative">
                   <Lock size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input required type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)}
-                    placeholder=" " className="login-password-input w-full rounded-xl border border-white/80 bg-white/60 py-2.5 pl-9 pr-11 text-sm text-[#25332d] shadow-[inset_0_1px_3px_rgba(47,67,58,.05)] outline-none transition focus:border-[#7eaa98] focus:bg-white/85 focus:ring-4 focus:ring-[#8eb4a3]/15" />
+                    placeholder="Password" className="login-password-input w-full rounded-xl border border-white/80 bg-white/60 py-2.5 pl-9 pr-11 text-sm text-[#25332d] shadow-[inset_0_1px_3px_rgba(47,67,58,.05)] outline-none transition focus:border-[#7eaa98] focus:bg-white/85 focus:ring-4 focus:ring-[#8eb4a3]/15" />
                   <button
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}

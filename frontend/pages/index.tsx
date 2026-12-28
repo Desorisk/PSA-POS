@@ -91,12 +91,12 @@ export default function DashboardPage() {
     <Page title="Overview" subtitle="Live snapshot of stalls, rentals, and rent collection">
       {loading ? <Card><LoadingBlock label="Loading…" /></Card> : error ? <ErrorBanner message={error} onRetry={load} /> : data && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-700">{data.market_name} · {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{t("Overview")}</h2>
+              <p className="page-eyebrow mb-1.5">{data.market_name} \u00b7 {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+              <h2 className="page-heading m-0">{t("Overview")}</h2>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Btn onClick={refreshAll} icon={<RefreshCw size={15} />}>Refresh</Btn>
               <Btn onClick={generateDaily} loading={busy === "daily"} icon={<CalendarRange size={15} />}>Generate daily charges</Btn>
               <Btn variant="primary" onClick={() => openPos({ onDone: refreshAll })} icon={<Coins size={15} />}>Collect rent</Btn>
@@ -104,11 +104,11 @@ export default function DashboardPage() {
           </div>
 
           {/* KPI cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             <StatCard label="Daily Rent Rate" value={`${money(data.default_daily_rate)}`} note="per stall / day" icon={<DollarSign size={18} />} tone="emerald" href="/settings?tab=settings"
               footer={<p className="text-[11px] text-slate-500">≈ {money(Number(data.default_daily_rate) * rate, "KHR")} · {t("Settings")} →</p>} />
             <StatCard label="Total Stalls" value={String(data.total_stalls)} note="across 4 entrances" icon={<Store size={18} />} href="/stalls"
-              footer={<div className="flex flex-wrap gap-1">{data.entrances.map((e) => <span key={e.key} className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">{t(e.label)} {e.total}</span>)}</div>} />
+              footer={<div className="flex flex-wrap gap-1.5">{data.entrances.map((e) => <span key={e.key} className="ui-chip">{t(e.label)} {e.total}</span>)}</div>} />
             <StatCard label="Occupied Stalls" value={String(data.occupied_stalls)} note={`${data.occupancy_percent}% ${t("occupancy rate")}`} icon={<DoorOpen size={18} />} tone="sky" href="/stalls"
               footer={<Bar pct={data.occupancy_percent} color="bg-sky-500" />} />
             <StatCard label="Collected This Month" value={money(data.month.collected_usd)} note={money(data.month.collected_khr, "KHR")} icon={<Wallet size={18} />} tone="violet" href="/rentals?tab=payments"
@@ -275,7 +275,7 @@ function pct(part: string | number, whole: string | number): number {
 }
 
 function Bar({ pct: value, color }: { pct: number; color: string }) {
-  return <div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><div className={cn("h-full rounded-full transition-all", color)} style={{ width: `${Math.min(Math.max(value, 0), 100)}%` }} /></div>;
+  return <div className="ui-progress" role="progressbar" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}><div className={cn("ui-progress-fill", color)} style={{ width: `${Math.min(Math.max(value, 0), 100)}%` }} /></div>;
 }
 
 function Legend({ color, label }: { color: string; label: string }) {
@@ -285,9 +285,9 @@ function Legend({ color, label }: { color: string; label: string }) {
 function Metric({ label, value, icon, tone = "text-slate-900" }: { label: string; value: string; icon: React.ReactNode; tone?: string }) {
   const t = useT();
   return (
-    <div className="rounded-xl border border-[#e2e8f0] px-4 py-3">
-      <p className="flex items-center gap-1.5 text-[11px] text-slate-500"><span className="text-slate-400">{icon}</span>{t(label)}</p>
-      <p className={cn("num mt-1 text-lg font-bold", tone)}>{value}</p>
+    <div className="rounded-2xl border border-[#E5E7E2] bg-[#FBFBF9] px-4 py-3.5 shadow-[0_2px_8px_rgba(20,28,22,0.02)]">
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6E7671]"><span className="text-[#0F766E]">{icon}</span>{t(label)}</p>
+      <p className={cn("num mt-1.5 text-lg font-bold tracking-tight", tone)}>{value}</p>
     </div>
   );
 }
