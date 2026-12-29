@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
@@ -278,7 +278,7 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
                 />
               </div>
               <p style={{ marginTop: 8, fontSize: 11, color: "var(--sb-taupe)" }}>
-                {stats ? `${stats.occupied_stalls} / ${stats.total_stalls} ${t("occupied")}` : t("Loading�?�")}
+                {stats ? `${stats.occupied_stalls} / ${stats.total_stalls} ${t("occupied")}` : t("Loading…")}
               </p>
             </div>
           </div>
@@ -369,7 +369,7 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between gap-3 border-b border-[#E5E7E2] bg-[#EEF0EC]/90 px-4 backdrop-blur md:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <button onClick={() => setDrawer(true)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Open menu"><Menu size={20} /></button>
+            <button onClick={() => setDrawer(true)} className="sb-action-btn rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Open menu"><Menu size={20} /></button>
             <div className="min-w-0">
               <p className="hidden text-[11px] font-medium text-slate-400 md:block">{marketName} / <span className="text-slate-600">{t(title)}</span></p>
               <h1 className="truncate text-base font-bold text-slate-900 md:text-lg">{t(title)}</h1>
@@ -379,11 +379,11 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
           <div className="flex items-center gap-1.5 md:gap-2.5">
             <span className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-[#e8f5ef] px-3 py-1.5 text-[11px] font-semibold text-emerald-800 md:inline-flex">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" /></span>
-              {t("Live A� Market Operations")}
+              {t("Live · Market Operations")}
             </span>
 
             <div className="relative" ref={bellRef}>
-              <button onClick={() => setBellOpen((o) => !o)} className="relative rounded-xl border border-[#e2e8f0] bg-white p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-800" aria-label={t("Notifications")}>
+              <button onClick={() => setBellOpen((o) => !o)} className="sb-action-btn relative rounded-xl border border-[#e2e8f0] bg-white p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-800" aria-label={t("Notifications")}>
                 <Bell size={17} />
                 {alerts.length > 0 && <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{alerts.length > 9 ? "9+" : alerts.length}</span>}
               </button>
@@ -391,7 +391,7 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
                 <div className="absolute right-0 top-12 z-40 w-[min(92vw,360px)] overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white shadow-2xl">
                   <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                     <p className="text-sm font-semibold text-slate-900">{t("Notifications")}</p>
-                    {stats && <span className="text-[11px] text-slate-500">{stats.unpaid_charges} {t("Unpaid").toLowerCase()} A� {stats.overdue_charges} {t("overdue")}</span>}
+                    {stats && <span className="text-[11px] text-slate-500">{stats.unpaid_charges} {t("Unpaid").toLowerCase()} · {stats.overdue_charges} {t("overdue")}</span>}
                   </div>
                   {alerts.length === 0 ? (
                     <p className="px-4 py-8 text-center text-xs text-slate-500">{t("No unpaid charges due. Everything is up to date.")}</p>
@@ -402,8 +402,8 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
                           <button onClick={() => { setBellOpen(false); openPos({ stallId: a.stall_id ?? undefined, onDone: loadStats }); }} className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-slate-50">
                             <span className={cn("mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg", a.overdue ? "bg-red-50 text-red-600" : "bg-amber-50 text-amber-700")}><AlertTriangle size={15} /></span>
                             <span className="min-w-0 flex-1">
-                              <span className="block text-xs font-semibold text-slate-900"><span className="font-mono">{a.stall_code}</span> A� {a.vendor_name}</span>
-                              <span className="block text-[11px] text-slate-500">{t("{n} charge(s)", { n: a.charges })} A� {a.overdue ? `${t("overdue")} ${t("From").toLowerCase()} ${fmtDate(a.oldest_date)}` : t("due today")}</span>
+                              <span className="block text-xs font-semibold text-slate-900"><span className="font-mono">{a.stall_code}</span> · {a.vendor_name}</span>
+                              <span className="block text-[11px] text-slate-500">{t("{n} charge(s)", { n: a.charges })} · {a.overdue ? `${t("overdue")} ${t("From").toLowerCase()} ${fmtDate(a.oldest_date)}` : t("due today")}</span>
                             </span>
                             <span className="num shrink-0 text-xs font-bold text-red-600">{money(a.due_amount, a.currency)}</span>
                           </button>
@@ -415,21 +415,21 @@ function Shell({ title, subtitle, children }: { title: string; subtitle?: string
               )}
             </div>
 
-            <button onClick={toggleTheme} className="rounded-xl border border-[#e2e8f0] bg-white p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+            <button onClick={toggleTheme} className="sb-action-btn rounded-xl border border-[#e2e8f0] bg-white p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-800"
               aria-label={theme === "dark" ? t("Light mode") : t("Dark mode")} title={theme === "dark" ? t("Light mode") : t("Dark mode")}>
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
 
             <div className="flex rounded-xl border border-[#e2e8f0] bg-white p-0.5 text-[11px] font-semibold" role="group" aria-label="Language">
-              <button onClick={() => setLang("km")} className={cn("rounded-lg px-2.5 py-1.5 transition", lang === "km" ? "bg-[#e8f5ef] text-emerald-800" : "text-slate-500 hover:text-slate-800")}>ខ្មែរ</button>
-              <button onClick={() => setLang("en")} className={cn("rounded-lg px-2.5 py-1.5 transition", lang === "en" ? "bg-[#e8f5ef] text-emerald-800" : "text-slate-500 hover:text-slate-800")}>EN</button>
+              <button onClick={() => setLang("km")} className={cn("rounded-lg px-2.5 py-1.5 transition-all duration-200 ease-out active:scale-95", lang === "km" ? "bg-[#e8f5ef] text-emerald-800" : "text-slate-500 hover:text-slate-800")}>ខ្មែរ</button>
+              <button onClick={() => setLang("en")} className={cn("rounded-lg px-2.5 py-1.5 transition-all duration-200 ease-out active:scale-95", lang === "en" ? "bg-[#e8f5ef] text-emerald-800" : "text-slate-500 hover:text-slate-800")}>EN</button>
             </div>
           </div>
         </header>
 
-        <main className="page-content flex-1 px-4 md:px-8">{children}</main>
+        <main key={router.pathname} className="page-content page-view flex-1 px-4 md:px-8">{children}</main>
         <footer className="border-t border-[#E5E7E2] px-4 py-4 text-center text-[11px] text-[#6E7671] md:px-8">
-          {marketName} A� {t("Stall Management")} A� {new Date().getFullYear()}
+          {marketName} · {t("Stall Management")} · {new Date().getFullYear()}
         </footer>
       </div>
     </div>

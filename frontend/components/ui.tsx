@@ -109,9 +109,9 @@ export function Btn({ variant = "secondary", size = "md", loading = false, icon,
   const variants = {
     primary: "btn-primary",
     secondary: "btn-outline",
-    ghost: "btn-outline !border-transparent !bg-transparent !shadow-none hover:!bg-[#F4F5F2]",
-    danger: "bg-red-600 text-white hover:bg-red-700",
-    subtle: "btn-outline !border-transparent !bg-[#E7EFEA] !text-[var(--forest)] hover:!bg-[#DCE9E2]",
+    ghost: "btn-ghost",
+    danger: "btn-danger",
+    subtle: "btn-subtle",
   };
   return (
     <button {...rest} disabled={disabled || loading} className={cn(base, sizes, variants[variant], className)}>
@@ -324,7 +324,7 @@ export function Tabs({ tabs, active, onChange }: { tabs: { key: string; label: s
       {tabs.map((tab) => (
         <button key={tab.key} onClick={() => onChange(tab.key)} className={cn(
           "ui-tab flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-200",
-          active === tab.key ? "is-active bg-[var(--forest)] text-[var(--on-forest)] shadow-[0_4px_12px_-4px_rgba(13,74,50,0.45)]" : "text-[#6E7671] hover:bg-[#F4F5F2] hover:text-[#141411]",
+          active === tab.key ? "is-active bg-[var(--forest)] text-[var(--on-forest)] shadow-[0_4px_12px_-4px_rgba(21,122,82,0.38)]" : "text-[#6E7671] hover:bg-[#EDF4F0] hover:text-[#106340]",
         )}>
           {t(tab.label)}
           {tab.count !== undefined && <span className={cn("rounded-full px-1.5 py-0.5 text-[10px]", active === tab.key ? "bg-white text-emerald-700" : "bg-slate-100 text-slate-600")}>{tab.count}</span>}
@@ -355,7 +355,7 @@ export function IconBtn({ label: l, onClick, children, danger }: { label: string
   const label = useT()(l);
   return (
     <button onClick={onClick} title={label} aria-label={label} className={cn(
-      "rounded-lg p-1.5 transition", danger ? "text-slate-400 hover:bg-red-50 hover:text-red-600" : "text-slate-400 hover:bg-emerald-50 hover:text-emerald-700",
+      "rounded-full p-1.5 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-90", danger ? "text-slate-400 hover:bg-red-50 hover:text-red-600" : "text-slate-400 hover:bg-emerald-50 hover:text-emerald-700",
     )}>{children}</button>
   );
 }
